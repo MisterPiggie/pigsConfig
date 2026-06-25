@@ -24,7 +24,6 @@ require("lazy").setup({
             'nvim-telescope/telescope.nvim', tag = '0.1.8',
             dependencies = { 'nvim-lua/plenary.nvim' }
         },
-        {"ThePrimeagen/vim-be-good"},
         {
             "folke/tokyonight.nvim",
             lazy = false,
@@ -38,8 +37,7 @@ require("lazy").setup({
                     end})
                 end
         },
-        { "zootedb0t/citruszest.nvim" },
-        {"nvim-treesitter/nvim-treesitter", build = ":TSUpdate",
+        {"nvim-treesitter/nvim-treesitter", branch = "master", build = ":TSUpdate",
         config = function ()
             require'nvim-treesitter.configs'.setup {
                 -- A list of parser names, or "all" (the listed parsers MUST always be installed)
@@ -80,17 +78,29 @@ require("lazy").setup({
         opts = {
             keymap = { preset = 'super-tab' },
 
+            menu = {
+                auto_show = false
+            },
+
             appearance = {
                 nerd_font_variant = 'mono'
             },
 
-            completion = { documentation = { auto_show = false } },
-
-            sources = {
-                default = { 'lsp', 'path', 'snippets', 'buffer' },
+            completion = { documentation = { auto_show = false },
+            trigger = {
+                show_on_keyword = false,
+                show_on_trigger_character = false,
             },
-            signature = { enabled = true },
-            fuzzy = { implementation = "prefer_rust_with_warning" },
+            menu = {
+                auto_show = false,
+            },
+        },
+
+        sources = {
+            default = { 'lsp', 'path', 'snippets', 'buffer' },
+        },
+        signature = { enabled = true },
+        fuzzy = { implementation = "prefer_rust_with_warning" },
         },
         opts_extend = { "sources.default" }
     },
@@ -105,7 +115,6 @@ require("lazy").setup({
             }
         )
         vim.lsp.enable({
-            'lua_ls',
             'templ',
             'rust_analyzer',
             'clangd',
@@ -116,14 +125,17 @@ require("lazy").setup({
 },
 {
     'stevearc/oil.nvim',
-    ---@module 'oil'
-    ---@type oil.SetupOpts
-    opts = {},
-    -- Optional dependencies
     dependencies = { { "echasnovski/mini.icons", opts = {} } },
-    -- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
-    -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
     lazy = false,
+    config = function()
+        require("oil").setup({
+            default_file_explorer = true, -- Add this line
+            columns = {
+                "icon",
+                "size",
+            },
+        })
+    end,
 },
 { "MisterPiggie/casper.nvim"},
 {
@@ -133,8 +145,8 @@ require("lazy").setup({
         require('lualine').setup()
     end
 },
+{'akinsho/toggleterm.nvim', version = "*", config = true},
 },
-install = { colorscheme = { "tokyonight" } },
 checker = { enabled = true },
 })
 
